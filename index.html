@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAZIR ADVENT — 나지르 어드벤트 캘린더</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="paper-noise"></div>
+
+  <main>
+    <header class="hero">
+      <div class="crest">N</div>
+      <p class="eyebrow">NAZIR · 2026</p>
+      <h1>THE ADVENT<br><em>CALENDAR</em></h1>
+      <p class="intro">December 14 — 31<br>One small gift from NAZIR, each day.</p>
+
+      <button class="archive-entry" id="archiveBtn">내 굿즈함 <span id="archiveCount">0</span></button>
+    </header>
+
+    <section class="calendar-section">
+      <div class="section-head">
+        <div>
+          <p class="section-label">DECEMBER 2026</p>
+          <h2>나지르의 18일</h2>
+        </div>
+        <p class="date-note">14 — 31 · OPEN ALL FOR PREVIEW</p>
+      </div>
+
+      <div class="calendar" id="calendar"></div>
+      <p class="preview-note">※ 현재는 디자인 확인을 위해 모든 날짜를 열어볼 수 있습니다.</p>
+    </section>
+
+    <footer>
+      <span>PRAY SOUND × MUSICAL NAZIR</span>
+      <span>2027.02.12 — 02.14 · 루미나아트홀</span>
+    </footer>
+  </main>
+
+  <div class="welcome-layer" id="welcomeLayer">
+    <div class="welcome-paper">
+      <p class="welcome-kicker">NAZIR · 2026 ADVENT</p>
+      <div class="welcome-rule"></div>
+      <h2>하루에 하나,<br><em>나지르의 작은 선물</em></h2>
+      <p class="welcome-copy">입장하기 전에 이름을 알려주세요.<br>나지르의 작은 선물을 만나보세요.</p>
+      <label class="welcome-label" for="userName">YOUR NAME</label>
+      <div class="welcome-input-row">
+        <input id="userName" maxlength="20" placeholder="이름을 입력해주세요" autocomplete="name" />
+        <button id="enterBtn">입장하기</button>
+      </div>
+      <p class="welcome-note">입장에 필요한 이름입니다.</p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-backdrop"></div>
+    <section class="auth-modal">
+      <button class="close" id="closeAuth">×</button>
+      <p class="section-label">MY NAZIR GOODS</p>
+      <h2>굿즈를 보관할까요?</h2>
+      <p>굿즈함에 저장하려면 로그인이 필요합니다.<br>한 번 로그인하면 다음 선물도 바로 저장할 수 있어요.</p>
+      <button class="auth-btn kakao" id="kakaoBtn">카카오톡으로 로그인</button>
+      <button class="auth-btn google" id="googleBtn">Google로 로그인</button>
+      <p class="auth-dev">현재 프로토타입에서는 로그인 흐름만 구현되어 있습니다.</p>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="giftModal">
+    <div class="modal-backdrop"></div>
+    <section class="gift-modal">
+      <button class="close" id="closeModal">×</button>
+      <div class="package-instruction">절취선을 잡고 오른쪽으로 천천히 뜯어보세요</div>
+
+      <div class="package" id="package">
+        <div class="tear-track" aria-hidden="true"><span>PERFORATED TEAR</span></div>
+        <div class="tear-grip" id="tearGrip" aria-label="절취선을 잡고 오른쪽으로 뜯어주세요">
+          <span class="grip-mark">↔</span>
+        </div>
+        <div class="package-paper">
+          <div class="paper-top">
+            <div class="stamp">NAZIR<br>ARCHIVE</div>
+            <div class="package-date" id="modalDate">DEC. 14</div>
+            <div class="package-title" id="packageTitle">14</div>
+          </div>
+          <div class="paper-bottom">
+            <p>절취선을 따라<br>종이를 뜯어보세요.</p>
+          </div>
+        </div>
+
+        <div class="gift-content">
+          <div class="gift-top">
+            <span>NAZIR GOODS · ADMISSION</span>
+            <span id="giftDay"></span>
+          </div>
+          <h3>아론의<br>입학통지서</h3>
+          <p>나지르의 이야기 속 아론이 받은 입학통지서입니다.</p>
+
+          <div class="certificate">
+            <img src="./assets/aron-admission.webp" alt="아론의 입학통지서" />
+          </div>
+
+          <button class="save-btn" id="saveGiftBtn">내 굿즈함에 저장하기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="archiveModal">
+    <div class="modal-backdrop"></div>
+    <section class="archive-modal">
+      <button class="close" id="closeArchive">×</button>
+      <p class="section-label">MY NAZIR GOODS</p>
+      <h2>내 굿즈함</h2>
+      <p class="archive-intro">열어본 선물을 다시 만나보세요.</p>
+      <div id="archiveList" class="archive-list"></div>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="detailModal">
+    <div class="modal-backdrop"></div>
+    <section class="detail-modal">
+      <button class="close" id="closeDetail">×</button>
+      <p class="section-label">NAZIR GOODS</p>
+      <div class="detail-sticker"><img src="./assets/aron-admission.webp" alt="아론의 입학통지서" /></div>
+      <div class="detail-copy">
+        <p class="detail-date" id="detailDate"></p>
+        <h2 id="detailTitle">아론의 입학통지서</h2>
+        <p id="detailDescription">나지르국립학교의 28대 입학생이 된 아론에게 전달된 입학통지서입니다. 이야기 속에서 아론의 시작을 상징하는 작은 기록물입니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
